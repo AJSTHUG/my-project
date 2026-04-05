@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>查重详情报告</title>
+</head>
+<body>
+
+<h2>📄 查重详情报告</h2>
+
+<hr>
+
+<p>
+    👤 学生1：<b>{{ r.submission1.student.username }}</b>
+</p>
+
+<p>
+    👤 学生2：<b>{{ r.submission2.student.username }}</b>
+</p>
+
+<p>
+    📊 相似度：
+    <b>{{ r.similarity|floatformat:2 }}</b>
+
+    {% if r.similarity > 0.8 %}
+        <span style="color:red;">（高风险）</span>
+    {% elif r.similarity > 0.5 %}
+        <span style="color:orange;">（中风险）</span>
+    {% else %}
+        <span style="color:green;">（正常）</span>
+    {% endif %}
+</p>
+
+<hr>
+
+<h3>📌 相似内容：</h3>
+
+{% if r.same_content %}
+<pre style="background:#ffecec; padding:15px; border:1px solid #ccc;">
+{{ r.same_content }}
+</pre>
+{% else %}
+<p>暂无明显重复内容</p>
+{% endif %}
+
+<hr>
+
+<h3>📢 查重结论：</h3>
+
+{% if r.similarity > 0.8 %}
+    <p style="color:red; font-weight:bold;">
+        ⚠️ 高相似度，疑似抄袭，请重点核查！
+    </p>
+{% elif r.similarity > 0.5 %}
+    <p style="color:orange;">
+        ⚠️ 存在一定相似内容，建议人工复查
+    </p>
+{% else %}
+    <p style="color:green;">
+        ✅ 相似度较低，未发现明显抄袭
+    </p>
+{% endif %}
+
+<br>
+
+<a href="javascript:history.back()">⬅ 返回列表</a>
+
+</body>
+</html>

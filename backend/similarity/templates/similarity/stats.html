@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>成绩统计</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<h2>作业成绩统计</h2>
+
+<p>提交人数：{{ count }}</p>
+<p>平均成绩：{{ avg }}</p>
+<p>最高成绩：{{ max }}</p>
+<p>最低成绩：{{ min }}</p>
+
+<canvas id="chart"></canvas>
+
+<script>
+    const ctx = document.getElementById('chart');
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['平均成绩', '最高成绩', '最低成绩'],
+            datasets: [{
+                label: '成绩',
+                data: [{{ avg }}, {{ max }}, {{ min }}]
+            }]
+        }
+    });
+</script>
+
+</body>
+</html>

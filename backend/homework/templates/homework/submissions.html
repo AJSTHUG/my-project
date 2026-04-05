@@ -1,0 +1,19 @@
+<h2>作业提交列表</h2>
+
+<table border="1">
+<tr>
+    <th>学生</th>
+    <th>成绩</th>
+    <th>操作</th>
+</tr>
+
+{% for s in submissions %}
+<tr>
+    <td>{{ s.student.username }}</td>
+    <td>{{ s.score }}</td>
+    <td>
+        <a href="/homework/grade/{{ submission.id }}/">批改成绩</a>
+    </td>
+</tr>
+{% endfor %}
+</table>

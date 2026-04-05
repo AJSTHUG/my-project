@@ -1,0 +1,9 @@
+<h2>作业评分</h2>
+
+<p>学生：{{ submission.student.username }}</p>
+
+<form method="post">
+    {% csrf_token %}
+    <input type="number" name="score" placeholder="输入成绩">
+    <button type="submit">提交评分</button>
+</form>
